@@ -1,0 +1,162 @@
+<div class="snapshot-wrapper">
+
+  <div class="snapshot-card">
+
+    <!-- ================= BASIC INFORMATION ================= -->
+    <div class="section">
+      <h3 class="section-title">Basic Information</h3>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <label>First Name</label>
+          <span *ngIf="!editing">{{ snapshot?.firstName || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="snapshot.firstName" />
+        </div>
+
+        <div class="info-item">
+          <label>Middle Name</label>
+          <span *ngIf="!editing">{{ snapshot?.middleName || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="snapshot.middleName" />
+        </div>
+
+        <div class="info-item">
+          <label>Last Name</label>
+          <span *ngIf="!editing">{{ snapshot?.lastName || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="snapshot.lastName" />
+        </div>
+
+        <div class="info-item">
+          <label>Gender</label>
+          <span *ngIf="!editing">{{ snapshot?.gender || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="snapshot.gender" />
+        </div>
+
+        <div class="info-item">
+          <label>Blood Group</label>
+          <span *ngIf="!editing">{{ snapshot?.bloodGroup || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="snapshot.bloodGroup" />
+        </div>
+
+        <div class="info-item">
+          <label>Date of Birth</label>
+          <span *ngIf="!editing">{{ snapshot?.dateOfBirth || '-' }}</span>
+          <input *ngIf="editing" type="date" [(ngModel)]="snapshot.dateOfBirth" />
+        </div>
+
+        <div class="info-item">
+          <label>Nationality</label>
+          <span *ngIf="!editing">{{ snapshot?.nationality || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="snapshot.nationality" />
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ================= EMPLOYMENT DETAILS ================= -->
+    <div class="section">
+      <h3 class="section-title">Employment Details</h3>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <label>Employee ID</label>
+          <span *ngIf="!editing">{{ snapshot?.employeeId || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="snapshot.employeeId" />
+        </div>
+
+        <div class="info-item">
+          <label>Date of Joining</label>
+          <span *ngIf="!editing">{{ snapshot?.dateOfJoining || '-' }}</span>
+          <input *ngIf="editing" type="date" [(ngModel)]="snapshot.dateOfJoining" />
+        </div>
+
+        <div class="info-item">
+          <label>Employment Type</label>
+          <span *ngIf="!editing">{{ snapshot?.employmentType || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="snapshot.employmentType" />
+        </div>
+
+        <div class="info-item">
+          <label>Employment Status</label>
+          <span *ngIf="!editing">{{ snapshot?.employmentStatus || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="snapshot.employmentStatus" />
+        </div>
+
+        <div class="info-item">
+          <label>Date of Confirmation</label>
+          <span *ngIf="!editing">{{ snapshot?.dateOfConfirmation || '-' }}</span>
+          <input *ngIf="editing" type="date" [(ngModel)]="snapshot.dateOfConfirmation" />
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ================= ORGANIZATION DETAILS ================= -->
+    <div class="section">
+      <h3 class="section-title">Organization Details</h3>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <label>Company</label>
+          <span *ngIf="!editing">{{ snapshot?.company || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="snapshot.company" />
+        </div>
+
+        <div class="info-item">
+          <label>Business Unit</label>
+          <span *ngIf="!editing">{{ snapshot?.businessUnit || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="snapshot.businessUnit" />
+        </div>
+
+        <div class="info-item">
+          <label>Department</label>
+          <span *ngIf="!editing">{{ snapshot?.department || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="snapshot.department" />
+        </div>
+
+        <div class="info-item">
+          <label>Designation</label>
+          <span *ngIf="!editing">{{ snapshot?.designation || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="snapshot.designation" />
+        </div>
+
+        <div class="info-item">
+          <label>Reporting Manager</label>
+          <span *ngIf="!editing">{{ snapshot?.reportingManager || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="snapshot.reportingManager" />
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+    <div class="card-footer">
+
+      <button *ngIf="!editing"
+              (click)="enableEdit()"
+              class="edit-btn">
+        Edit
+      </button>
+
+      <div *ngIf="editing">
+        <button (click)="save()" class="edit-btn">
+          Save
+        </button>
+
+        <button (click)="cancelEdit()" class="cancel-btn">
+          Cancel
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+

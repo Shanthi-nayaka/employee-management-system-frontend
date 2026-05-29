@@ -1,0 +1,375 @@
+<div class="manager-dashboard">
+
+  <!-- HEADER -->
+
+  <div class="dashboard-header">
+
+    <div>
+      <h1>Manager Dashboard</h1>
+      <p>Manage team members and leave approvals</p>
+    </div>
+
+  </div>
+
+  <!-- SUMMARY -->
+
+  <div class="summary-grid">
+
+    <div class="summary-card team">
+      <div class="summary-icon">👥</div>
+
+      <div class="summary-content">
+        <h2>{{ teamMembers.length || 0 }}</h2>
+        <span>Team Members</span>
+      </div>
+    </div>
+
+    <div class="summary-card pending">
+      <div class="summary-icon">⏳</div>
+
+      <div class="summary-content">
+        <h2>{{ pendingCount || 0 }}</h2>
+        <span>Pending Leaves</span>
+      </div>
+    </div>
+
+    <div class="summary-card approved">
+      <div class="summary-icon">✔</div>
+
+      <div class="summary-content">
+        <h2>{{ approvedCount || 0 }}</h2>
+        <span>Approved</span>
+      </div>
+    </div>
+
+    <div class="summary-card rejected">
+      <div class="summary-icon">✖</div>
+
+      <div class="summary-content">
+        <h2>{{ rejectedCount || 0 }}</h2>
+        <span>Rejected</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONTENT -->
+
+  <div class="dashboard-content">
+
+    <!-- LEFT -->
+
+    <div class="main-card">
+
+      <div class="card-header">
+
+        <h2>Leave Approval Requests</h2>
+
+        <p>
+          Review and manage employee leave requests
+        </p>
+
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>Employee</th>
+              <th>Leave Type</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let leave of leaves">
+
+              <td>
+
+                <div class="employee-info">
+
+                  <div class="employee-avatar">
+                    {{ leave.employeeName?.charAt(0) }}
+                  </div>
+
+                  <div>
+
+                    <div class="employee-name">
+                      {{ leave.employeeName }}
+                    </div>
+
+                    <div class="employee-email">
+                      {{ leave.employeeEmail }}
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+              <td>{{ leave.leaveType }}</td>
+
+              <td>{{ leave.fromDate }}</td>
+
+              <td>{{ leave.toDate }}</td>
+
+              <td>
+
+                <span
+                  class="status-badge"
+                  [ngClass]="leave.status.toLowerCase()"
+                >
+                  {{ leave.status }}
+                </span>
+
+              </td>
+
+              <td>
+
+                <div
+                  class="action-buttons"
+                  *ngIf="leave.status === 'PENDING'"
+                >
+
+                  <button
+                    class="approve-btn"
+                    (click)="approveLeave(leave.id, leave.employeeEmail)"
+                  >
+                    Approve
+                  </button>
+
+                  <button
+                    class="reject-btn"
+                    (click)="openRejectPopup(leave.id)"
+                  >
+                    Reject
+                  </button>
+
+                </div>
+
+                <div *ngIf="leave.status !== 'PENDING'">
+                  -
+                </div>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="side-card">
+
+      <div class="team-card">
+
+        <h2>Team Members</h2>
+
+        <p class="team-subtitle">
+          Your reporting employees
+        </p>
+
+        <div
+          class="member-item"
+          *ngFor="let member of teamMembers"
+        >
+
+          <div class="member-left">
+
+            <div class="member-avatar">
+              {{ member.name?.charAt(0) }}
+            </div>
+
+            <div>
+
+              <div class="member-name">
+                {{ member.name }}
+              </div>
+
+              <div class="member-role">
+                {{ member.designation }}
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="member-actions">
+
+            <div
+              class="member-status"
+              [ngClass]="member.status?.toLowerCase()"
+            >
+              {{ member.status }}
+            </div>
+
+            <button
+              class="view-btn"
+              (click)="openEmployeeView(member.empid)"
+            >
+              View
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- SIDE PANEL -->
+
+<div
+  class="side-overlay"
+  *ngIf="sidePanelOpen"
+  (click)="closeSidePanel()"
+></div>
+
+<div
+  class="side-panel"
+  [class.open]="sidePanelOpen"
+>
+
+  <div class="panel-header">
+
+    <h2>Employee Details</h2>
+
+    <button
+      class="close-btn"
+      (click)="closeSidePanel()"
+    >
+      ✖
+    </button>
+
+  </div>
+
+  <div
+    *ngIf="selectedEmployee"
+    class="panel-body"
+  >
+
+    <div class="emp-card">
+
+      <div class="emp-avatar">
+        {{ selectedEmployee.name?.charAt(0) }}
+      </div>
+
+      <h3>{{ selectedEmployee.name }}</h3>
+
+      <p>{{ selectedEmployee.email }}</p>
+
+      <div
+        class="status-pill"
+        [ngClass]="selectedEmployee.status?.toLowerCase()"
+      >
+        {{ selectedEmployee.status }}
+      </div>
+
+    </div>
+
+    <div class="leave-box">
+
+      <h4>Leave Balance</h4>
+
+      <div class="leave-item">
+        <span>Casual Leave</span>
+        <b>{{ selectedEmployee.casualLeaves }}</b>
+      </div>
+
+      <div class="leave-item">
+        <span>Sick Leave</span>
+        <b>{{ selectedEmployee.sickLeaves }}</b>
+      </div>
+
+      <div class="leave-item">
+        <span>Earned Leave</span>
+        <b>{{ selectedEmployee.earnedLeaves }}</b>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- REJECT POPUP -->
+
+<div
+  class="reject-overlay"
+  *ngIf="rejectPopupOpen"
+>
+
+  <div class="reject-popup">
+
+    <div class="reject-header">
+
+      <h2>Reject Leave Request</h2>
+
+      <button
+        class="popup-close-btn"
+        (click)="closeRejectPopup()"
+      >
+        ✖
+      </button>
+
+    </div>
+
+    <div class="reject-body">
+
+      <label>
+        Reject Remark
+      </label>
+
+      <textarea
+
+        [(ngModel)]="rejectRemark"
+
+        placeholder="Enter reject reason..."
+
+        rows="5"
+
+      ></textarea>
+
+    </div>
+
+    <div class="reject-footer">
+
+      <button
+        class="cancel-btn"
+        (click)="closeRejectPopup()"
+      >
+        Cancel
+      </button>
+
+      <button
+        class="confirm-reject-btn"
+        (click)="confirmRejectLeave()"
+      >
+        Reject Leave
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

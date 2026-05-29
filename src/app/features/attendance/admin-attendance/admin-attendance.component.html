@@ -1,0 +1,521 @@
+<div class="attendance-admin-page">
+
+  <!-- HEADER -->
+
+  <div class="dashboard-header">
+
+    <div>
+      <h1>Attendance Dashboard</h1>
+      <p>
+        Monitor employee attendance and workforce activity
+      </p>
+    </div>
+
+  </div>
+
+  <!-- SUMMARY CARDS -->
+
+  <div class="summary-grid">
+
+    <div class="summary-card total">
+      <div class="summary-top">
+        <div class="summary-icon">👥</div>
+      </div>
+
+      <h2>{{ dashboard.totalEmployees || 0 }}</h2>
+      <span>Total Employees</span>
+    </div>
+
+    <div class="summary-card present">
+      <div class="summary-top">
+        <div class="summary-icon">✔</div>
+      </div>
+
+      <h2>{{ dashboard.presentEmployees || 0 }}</h2>
+      <span>Present</span>
+    </div>
+
+    <div class="summary-card absent">
+      <div class="summary-top">
+        <div class="summary-icon">✖</div>
+      </div>
+
+      <h2>{{ dashboard.absentEmployees || 0 }}</h2>
+      <span>Absent</span>
+    </div>
+
+    <div class="summary-card halfday">
+      <div class="summary-top">
+        <div class="summary-icon">⏰</div>
+      </div>
+
+      <h2>{{ dashboard.halfDayEmployees || 0 }}</h2>
+      <span>Half Day</span>
+    </div>
+
+    <div class="summary-card leave">
+      <div class="summary-top">
+        <div class="summary-icon">🏖</div>
+      </div>
+
+      <h2>{{ dashboard.leaveEmployees || 0 }}</h2>
+      <span>Leave</span>
+    </div>
+
+    <div class="summary-card late">
+      <div class="summary-top">
+        <div class="summary-icon">⌛</div>
+      </div>
+
+      <h2>{{ dashboard.lateEmployees || 0 }}</h2>
+      <span>Late</span>
+    </div>
+
+  </div>
+
+  <!-- CONTENT -->
+
+  <div class="dashboard-content">
+
+    <!-- LEFT SECTION -->
+
+    <div class="attendance-card">
+
+      <div class="card-header">
+
+        <div>
+          <h2>Attendance Records</h2>
+          <p>Manage and monitor employee attendance</p>
+        </div>
+
+      </div>
+
+      <!-- FILTERS -->
+
+      <div class="filters">
+
+        <input
+          type="text"
+          placeholder="Search employee..."
+          [(ngModel)]="searchText"
+        >
+
+        <select [(ngModel)]="selectedStatus">
+
+          <option value="">
+            All Status
+          </option>
+
+          <option value="PRESENT">
+            Present
+          </option>
+
+          <option value="ABSENT">
+            Absent
+          </option>
+
+          <option value="HALF_DAY">
+            Half Day
+          </option>
+
+          <option value="LEAVE">
+            Leave
+          </option>
+
+          <option value="WEEK_OFF">
+            Week Off
+          </option>
+
+        </select>
+
+        <input
+          type="date"
+          [(ngModel)]="fromDate"
+        >
+
+        <input
+          type="date"
+          [(ngModel)]="toDate"
+          [min]="fromDate"
+        >
+
+        <button
+          class="filter-btn"
+          (click)="applyFilters()"
+        >
+          Filter
+        </button>
+
+        <button
+          class="export-btn"
+          (click)="downloadExcel()"
+        >
+          Export
+        </button>
+
+      </div>
+
+      <!-- TABLE -->
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>Employee</th>
+              <th>Email</th>
+              <th>Check In</th>
+              <th>Check Out</th>
+              <th>Hours</th>
+              <th>Status</th>
+              <th>Action</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr
+              *ngFor="
+                let item of paginatedAttendance
+              "
+            >
+
+              <td>
+                {{ item.employeeName }}
+              </td>
+
+              <td>
+                {{ item.email }}
+              </td>
+
+              <td>
+
+                {{
+                  item.checkInTime
+                  ? (
+                    item.checkInTime
+                    | date:'dd MMM yyyy, hh:mm a'
+                  )
+                  : '-'
+                }}
+
+              </td>
+
+              <td>
+
+                {{
+                  item.checkOutTime
+                  ? (
+                    item.checkOutTime
+                    | date:'dd MMM yyyy, hh:mm a'
+                  )
+                  : '-'
+                }}
+
+              </td>
+
+              <td>
+                {{ item.workingHours || 0 }} hrs
+              </td>
+
+              <td>
+
+                <span
+                  class="status-badge"
+
+                  [ngClass]="{
+
+                    'present-badge':
+                      item.status === 'PRESENT',
+
+                    'absent-badge':
+                      item.status === 'ABSENT',
+
+                    'halfday-badge':
+                      item.status === 'HALF_DAY',
+
+                    'leave-badge':
+                      item.status === 'LEAVE',
+
+                    'weekoff-badge':
+                      item.status === 'WEEK_OFF'
+                  }"
+                >
+
+                  {{ item.status }}
+
+                </span>
+
+              </td>
+
+              <td>
+
+                <button
+                  class="edit-btn"
+                  (click)="openEditModal(item)"
+                >
+                  Edit
+                </button>
+
+              </td>
+
+            </tr>
+
+            <tr *ngIf="attendanceList.length === 0">
+
+              <td colspan="7" class="no-data">
+                No attendance records found
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- PAGINATION -->
+
+      <div class="pagination">
+
+        <button
+          (click)="changePage(currentPage - 1)"
+          [disabled]="currentPage === 1"
+        >
+          Prev
+        </button>
+
+        <span>
+          Page {{ currentPage }}
+          of {{ totalPages || 1 }}
+        </span>
+
+        <button
+          (click)="changePage(currentPage + 1)"
+          [disabled]="currentPage === totalPages"
+        >
+          Next
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT SECTION -->
+
+    <div class="chart-card">
+
+      <h2>Attendance Overview</h2>
+
+      <div class="donut-wrapper">
+
+        <div
+          class="donut-chart"
+          [style.background]="donutStyle"
+        >
+
+          <div class="donut-center">
+
+            {{ dashboard.totalEmployees || 0 }}
+
+            <span>Employees</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- LEGENDS -->
+
+      <div class="chart-legends">
+
+        <div class="legend">
+
+          <div class="legend-left">
+            <span class="dot present-dot"></span>
+            Present
+          </div>
+
+          <strong>
+            {{ dashboard.presentEmployees || 0 }}
+          </strong>
+
+        </div>
+
+        <div class="legend">
+
+          <div class="legend-left">
+            <span class="dot absent-dot"></span>
+            Absent
+          </div>
+
+          <strong>
+            {{ dashboard.absentEmployees || 0 }}
+          </strong>
+
+        </div>
+
+        <div class="legend">
+
+          <div class="legend-left">
+            <span class="dot halfday-dot"></span>
+            Half Day
+          </div>
+
+          <strong>
+            {{ dashboard.halfDayEmployees || 0 }}
+          </strong>
+
+        </div>
+
+        <div class="legend">
+
+          <div class="legend-left">
+            <span class="dot leave-dot"></span>
+            Leave
+          </div>
+
+          <strong>
+            {{ dashboard.leaveEmployees || 0 }}
+          </strong>
+
+        </div>
+
+        <div class="legend">
+
+          <div class="legend-left">
+            <span class="dot weekoff-dot"></span>
+            Week Off
+          </div>
+
+          <strong>
+            {{ dashboard.weekOffEmployees || 0 }}
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL -->
+
+  <div
+    class="edit-modal-overlay"
+    *ngIf="showEditModal"
+  >
+
+    <div class="edit-modal">
+
+      <div class="modal-top">
+
+        <div>
+          <h2>Edit Attendance</h2>
+          <p class="modal-subtitle">
+            Update attendance details
+          </p>
+        </div>
+
+        <button
+          class="close-modal-btn"
+          (click)="closeModal()"
+        >
+          ✕
+        </button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <div class="form-group">
+
+          <label>Check In Time</label>
+
+          <input
+            type="datetime-local"
+            [(ngModel)]="
+              selectedAttendance.checkInTime
+            "
+            (change)="calculateAttendance()"
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Check Out Time</label>
+
+          <input
+            type="datetime-local"
+            [(ngModel)]="
+              selectedAttendance.checkOutTime
+            "
+            [min]="selectedAttendance.checkInTime"
+            (change)="calculateAttendance()"
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Working Hours</label>
+
+          <input
+            type="text"
+            class="readonly-input"
+            [value]="
+              selectedAttendance.workingHours
+              + ' hrs'
+            "
+            readonly
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Status</label>
+
+          <input
+            type="text"
+            class="readonly-input"
+            [value]="selectedAttendance.status"
+            readonly
+          >
+
+        </div>
+
+      </div>
+
+      <div class="modal-actions">
+
+        <button
+          class="cancel-btn"
+          (click)="closeModal()"
+        >
+          Cancel
+        </button>
+
+        <button
+          class="save-btn"
+          (click)="saveAttendance()"
+        >
+          Save Changes
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

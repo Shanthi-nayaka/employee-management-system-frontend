@@ -1,0 +1,41 @@
+<div class="chat-container">
+
+  <!-- HEADER -->
+  <div class="chat-header">
+    <span class="robot-icon">🤖</span>
+    AI Assistant
+  </div>
+
+  <!-- MESSAGES -->
+  <div class="chat-messages">
+
+    <div *ngFor="let msg of messages"
+         [ngClass]="msg.sender === 'user' ? 'user-msg' : 'bot-msg'">
+
+      <span *ngIf="msg.sender === 'bot'" class="bot-icon">🤖</span>
+      <span>{{ msg.text }}</span>
+
+    </div>
+
+    <!-- 🔥 QUICK BUTTONS (ONLY AT START) -->
+    <div *ngIf="messages.length <= 2" class="quick-questions">
+      <button
+        class="quick-btn"
+        *ngFor="let q of quickQuestions"
+        (click)="sendQuickMessage(q)">
+        {{ q }}
+      </button>
+    </div>
+
+  </div>
+
+  <!-- INPUT -->
+  <div class="chat-input">
+    <input [(ngModel)]="message"
+           placeholder="Ask me anything..."
+           (keyup.enter)="sendMessage()" />
+
+    <button type="button" (click)="sendMessage()">➤</button>
+  </div>
+
+</div>

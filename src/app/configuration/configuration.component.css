@@ -1,0 +1,28 @@
+/* ===== PAGE FULL WIDTH ===== */
+.config-page {
+  width: 100%;
+  height: 100%;
+  padding: 16px 20px;
+  box-sizing: border-box;
+}
+
+/* ===== TAB GROUP FULL WIDTH ===== */
+::ng-deep .mat-mdc-tab-group {
+  width: 100% !important;
+}
+
+/* REMOVE CENTER ALIGN */
+::ng-deep .mat-mdc-tab-header {
+  justify-content: flex-start !important;
+}
+
+/* TAB CONTENT FULL WIDTH */
+.tab-content {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* REMOVE TAB LINE */
+::ng-deep .mdc-tab-indicator {
+  display: none !important;
+}

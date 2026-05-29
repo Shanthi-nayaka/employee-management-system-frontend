@@ -1,0 +1,135 @@
+<div class="app-container">
+
+  <!-- Top Bar -->
+  <!-- Top Bar -->
+<header class="topbar">
+  <h2>Employee Management System</h2>
+
+  <!-- RIGHT SIDE -->
+  <div class="topbar-right">
+
+    <!-- PROFILE AVATAR -->
+    <div class="profile-box" (click)="toggleMenu()">
+
+      <!-- IMAGE -->
+      <img *ngIf="userImage; else initialsBlock"
+           [src]="userImage"
+           class="avatar"/>
+
+      <!-- INITIALS -->
+      <ng-template #initialsBlock>
+        <div class="avatar initials">
+          {{ getInitials(userName) }}
+        </div>
+      </ng-template>
+
+    </div>
+
+    <!-- DROPDOWN -->
+    <div class="profile-dropdown" *ngIf="menuOpen">
+
+      <div class="user-info">
+        <div class="name">{{ userName }}</div>
+        <div class="email">{{ userEmail }}</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <button (click)="goToMyProfile()">Profile</button>
+      <button (click)="logout()">Logout</button>
+
+    </div>
+
+  </div>
+</header>
+
+  <!-- Body -->
+  <div class="body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+  <!-- ================= ADMIN ================= -->
+
+  <a *ngIf="role === 'Admin'"
+     routerLink="/app/dashboard"
+     routerLinkActive="active"
+     [routerLinkActiveOptions]="{ exact: true }">
+
+    <mat-icon>dashboard</mat-icon>
+    <span>Dashboard</span>
+
+  </a>
+
+  <a *ngIf="role === 'Admin'"
+     routerLink="/app/admin-attendance"
+     routerLinkActive="active">
+
+    <mat-icon>fact_check</mat-icon>
+    <span>Attendance</span>
+
+  </a>
+
+  <a *ngIf="role === 'Admin'"
+     routerLink="/app/configuration"
+     routerLinkActive="active">
+
+    <mat-icon>settings</mat-icon>
+    <span>Configuration</span>
+
+  </a>
+
+  <!-- ================= USER ================= -->
+
+  <a *ngIf="role === 'User'"
+     routerLink="/app/attendance"
+     routerLinkActive="active">
+
+    <mat-icon>calendar_month</mat-icon>
+    <span>Attendance</span>
+
+  </a>
+
+  <!-- ================= MANAGER ================= -->
+
+  <a *ngIf="isManager"
+     routerLink="/app/manager-dashboard"
+     routerLinkActive="active">
+
+    <mat-icon>supervisor_account</mat-icon>
+    <span>Leave Approval</span>
+
+  </a>
+
+  
+
+  <!-- ================= PROFILE ================= -->
+
+  <a (click)="goToMyProfile()"
+     routerLinkActive="active">
+
+    <mat-icon>person</mat-icon>
+    <span>Profile</span>
+
+  </a>
+
+</aside>
+
+    <!-- Content -->
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+
+</div>
+
+<!-- 🔥 CHAT BUTTON -->
+<button class="chat-toggle" (click)="toggleChat()">
+  🤖
+</button>
+
+<!-- 🔥 CHAT BOX -->
+<app-chat-box *ngIf="isChatOpen"></app-chat-box>
+
+

@@ -1,0 +1,75 @@
+<div class="documents-wrapper">
+
+  <div class="documents-card">
+
+    <!-- ================= UPLOAD SECTION ================= -->
+    <div class="section">
+      <h3 class="section-title">Upload Documents</h3>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <label>Document Type</label>
+          <select [(ngModel)]="documentName">
+            <option value="">Select</option>
+            <option>Aadhar</option>
+            <option>PAN</option>
+            <option>Resume</option>
+            <option>Passport</option>
+            <option>Driving License</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="info-item">
+          <label>Select File</label>
+          <input type="file" (change)="onFileSelected($event)" />
+        </div>
+
+      </div>
+
+      <div class="card-footer">
+        <button class="edit-btn" (click)="upload()">Upload</button>
+      </div>
+
+    </div>
+
+
+    <!-- ================= DOCUMENT LIST ================= -->
+    <div class="section">
+      <h3 class="section-title">Uploaded Documents</h3>
+
+      <div class="info-grid" *ngIf="documents.length > 0">
+
+        <div class="info-item"
+             *ngFor="let doc of documents">
+
+          <label>{{ doc.documentName }}</label>
+
+          <span>{{ doc.fileName }}</span>
+
+          <div style="margin-top:8px;">
+            <button class="edit-btn"
+                    (click)="download(doc)">
+              Download
+            </button>
+
+            <button class="cancel-btn"
+                    (click)="delete(doc)">
+              Delete
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div *ngIf="documents.length === 0">
+        <span>No documents uploaded</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

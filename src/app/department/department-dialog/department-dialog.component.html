@@ -1,0 +1,40 @@
+<div class="dialog-card">
+
+  <div class="dialog-header">
+    <h2>Department Details</h2>
+    <button mat-icon-button (click)="dialogRef.close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <form class="dialog-body" *ngIf="department">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Department Code</mat-label>
+      <input matInput name="depcode" [(ngModel)]="department.depcode">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput name="name" [(ngModel)]="department.name">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Description</mat-label>
+      <input matInput name="description" [(ngModel)]="department.description">
+    </mat-form-field>
+
+  </form>
+
+  <div class="dialog-footer">
+    <button mat-button (click)="dialogRef.close()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="save()">Save</button>
+  </div>
+
+</div>
+
+
+
+
+
+

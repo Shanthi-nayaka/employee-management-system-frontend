@@ -1,0 +1,94 @@
+/* DIALOG WIDTH CONTROL */
+.custom-dialog .mat-mdc-dialog-container {
+  padding: 0;
+  border-radius: 14px;
+}
+
+/* CARD */
+.dialog-card {
+  width: 100%;
+  max-width: 900px;
+  background: #ffffff;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* BODY */
+.dialog-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* INFO BOX */
+.info-box {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #4338ca;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* TEMPLATE LINK */
+.download-template {
+  font-size: 13px;
+  color: #2563eb;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* FILE BOX */
+.file-box {
+  border: 2px dashed #d1d5db;
+  border-radius: 10px;
+  padding: 25px;
+  text-align: center;
+  background: #f9fafb;
+  font-size: 14px;
+}
+
+/* SUCCESS */
+.success-msg {
+  background: #e6f9ed;
+  border: 1px solid #bbf7d0;
+  padding: 12px;
+  border-radius: 6px;
+  color: #16a34a;
+}
+
+/* FOOTER */
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 18px 24px;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* BUTTON */
+.primary-btn {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
+  padding: 8px 22px;
+  border-radius: 8px;
+}

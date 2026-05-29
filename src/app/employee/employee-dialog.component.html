@@ -1,0 +1,106 @@
+<div class="dialog-card">
+
+  <div class="dialog-header">
+    <h2>Employee</h2>
+    <button mat-icon-button (click)="dialogRef.close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <form class="dialog-body" *ngIf="employee">
+
+    <div class="form-grid">
+
+      <mat-form-field appearance="outline">
+        <mat-label>Employee ID</mat-label>
+        <input matInput [(ngModel)]="employee.empid" name="empid">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Name</mat-label>
+        <input matInput [(ngModel)]="employee.name" name="name">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput [(ngModel)]="employee.email" name="email">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+  <mat-label>Manager ID</mat-label>
+
+  <input
+    matInput
+    [(ngModel)]="employee.managerEmpId"
+    name="managerEmpId"
+  >
+</mat-form-field>
+
+     <!-- ✅ DATE PICKER -->
+<mat-form-field appearance="outline">
+  <mat-label>Date of Joining</mat-label>
+
+  <input matInput
+         [matDatepicker]="picker"
+         [(ngModel)]="employee.doj"
+         name="doj"
+         readonly> <!-- ✅ IMPORTANT FIX -->
+
+  <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+  <mat-datepicker #picker></mat-datepicker>
+</mat-form-field>
+<!-- DOL -->
+
+<mat-form-field appearance="outline">
+
+  <mat-label>
+    Date of Leaving
+  </mat-label>
+
+  <input matInput
+       [matDatepicker]="dolPicker"
+       [(ngModel)]="employee.dol"
+       name="dol"
+       [min]="employee.doj"
+       readonly>
+
+  <mat-datepicker-toggle
+    matSuffix
+    [for]="dolPicker"
+  >
+  </mat-datepicker-toggle>
+
+  <mat-datepicker #dolPicker>
+  </mat-datepicker>
+
+</mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Role</mat-label>
+        <mat-select [(ngModel)]="employee.roleId" name="roleId">
+          <mat-option *ngFor="let r of roles" [value]="r.id">
+            {{ r.role }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      
+
+      <mat-form-field appearance="outline">
+        <mat-label>Department</mat-label>
+        <mat-select [(ngModel)]="employee.departmentId" name="departmentId">
+          <mat-option *ngFor="let d of departments" [value]="d.id">
+            {{ d.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+    </div>
+
+  </form>
+
+  <div class="dialog-footer">
+    <button mat-button (click)="dialogRef.close()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="save()">Save</button>
+  </div>
+
+</div>

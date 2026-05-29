@@ -1,0 +1,41 @@
+.dialog-card {
+  padding: 24px;
+  border-radius: 12px;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.dialog-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 12px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* 🔥 EXACT SAME scroll fix as Employee */
+::ng-deep .employee-dialog-panel .mat-mdc-dialog-container {
+  padding: 0 !important;
+  overflow: hidden !important;
+}

@@ -1,0 +1,175 @@
+/* PAGE BACKGROUND */
+
+.login-page{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+
+  /* Professional Gradient Background */
+  background: linear-gradient(135deg,#e3f2fd,#bbdefb,#90caf9);
+}
+
+
+/* BACKGROUND SHAPES */
+
+.login-page::before,
+.login-page::after{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  border-radius:50%;
+  z-index:0;
+}
+
+.login-page::before{
+  top:-200px;
+  left:-200px;
+  background: radial-gradient(circle,#2196f3,#1976d2);
+  opacity:0.25;
+}
+
+.login-page::after{
+  bottom:-200px;
+  right:-200px;
+  background: radial-gradient(circle,#00bcd4,#0288d1);
+  opacity:0.25;
+}
+
+
+/* TITLE */
+
+.page-title{
+  font-size:36px;
+  font-weight:700;
+  margin-top:60px;
+  margin-bottom:40px;
+  color:#1f2d3d;
+  z-index:2;
+}
+
+
+/* CENTER LOGIN */
+
+.login-container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  z-index:2;
+}
+
+
+/* LOGIN CARD */
+
+.login-card{
+
+  width:400px;
+
+  background:white;
+
+  padding:45px;
+
+  border-radius:14px;
+
+  box-shadow:0 20px 60px rgba(0,0,0,0.15);
+
+  display:flex;
+  flex-direction:column;
+
+  backdrop-filter: blur(10px);
+}
+
+
+/* HEADING */
+
+.login-card h2{
+  font-size:26px;
+  margin-bottom:6px;
+  text-align:center;
+}
+
+
+.subtitle{
+  color:#6c757d;
+  margin-bottom:30px;
+  font-size:14px;
+  text-align:center;
+}
+
+
+/* INPUT */
+
+input{
+  padding:14px;
+  margin-bottom:18px;
+  border-radius:8px;
+  border:1px solid #dcdcdc;
+  font-size:14px;
+  transition:all 0.2s ease;
+}
+
+
+input:focus{
+  outline:none;
+  border-color:#2563eb;
+  box-shadow:0 0 0 3px rgba(37,99,235,0.15);
+}
+
+
+/* BUTTON */
+
+button{
+
+  padding:14px;
+
+  border:none;
+
+  border-radius:8px;
+
+  background: linear-gradient(90deg,#2563eb,#1d4ed8);
+
+  color:white;
+
+  font-size:15px;
+
+  cursor:pointer;
+
+  margin-top:10px;
+
+  transition:0.2s;
+}
+
+
+button:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(37,99,235,0.35);
+}
+
+
+/* LINKS */
+
+.links{
+  margin-top:16px;
+  font-size:13px;
+  text-align:center;
+}
+
+
+.links a{
+  text-decoration:none;
+  color:#2563eb;
+  font-weight:500;
+}
+
+.links a:hover{
+  text-decoration:underline;
+}
+
+
+
+
+

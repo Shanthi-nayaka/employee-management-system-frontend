@@ -1,0 +1,123 @@
+/* ===== CARD ===== */
+.dialog-card {
+  width: 560px;
+  max-width: 95vw;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  font-family: Inter, sans-serif;
+}
+
+/* ===== HEADER ===== */
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title mat-icon {
+  color: #4f46e5;
+  font-size: 26px;
+}
+
+.title h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.title p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* ===== BODY ===== */
+.dialog-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== FIELD ===== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* ===== DATE ROW ===== */
+.date-row {
+  display: flex;
+  gap: 14px;
+}
+
+/* ===== MATERIAL FIELD ===== */
+mat-form-field {
+  width: 100%;
+}
+
+/* Make fields soft like modern UI */
+::ng-deep .mat-mdc-text-field-wrapper {
+  background: #f9fafb;
+  border-radius: 10px;
+}
+
+/* ===== RADIO ===== */
+mat-radio-group {
+  display: flex;
+  gap: 18px;
+}
+
+mat-radio-button {
+  font-size: 13px;
+}
+
+/* ===== FOOTER ===== */
+.dialog-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 22px;
+  border-top: 1px solid #f1f5f9;
+}
+
+/* ===== BUTTON ===== */
+.download-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #16a34a !important;
+  color: white !important;
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+}
+
+.download-btn:hover {
+  background: #15803d !important;
+}
+
+/* ===== REMOVE SCROLL ===== */
+::ng-deep .mat-mdc-dialog-container {
+  overflow: hidden !important;
+}

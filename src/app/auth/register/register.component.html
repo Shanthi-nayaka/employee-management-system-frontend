@@ -1,0 +1,23 @@
+<div class="auth-wrapper">
+
+  <div class="form-section">
+    <h2>Create Account</h2>
+
+    <input placeholder="Full Name" [(ngModel)]="name">
+    <input type="email" placeholder="Email" [(ngModel)]="email">
+    <input type="password" placeholder="Password" [(ngModel)]="password">
+
+    <button (click)="register()">Register</button>
+
+    <div class="switch">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </div>
+  </div>
+
+  <div class="image-section"></div>
+
+</div>
+
+
+

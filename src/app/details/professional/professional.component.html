@@ -1,0 +1,155 @@
+<div class="professional-wrapper">
+
+  <div class="professional-card">
+
+    <!-- ================= WORK EXPERIENCE ================= -->
+    <div class="section">
+      <h3 class="section-title">Work Experience</h3>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <label>Fresher</label>
+
+          <span *ngIf="!editing">
+            {{ professional?.isFresher ? 'Yes' : 'No' }}
+          </span>
+
+          <select *ngIf="editing"
+                  [(ngModel)]="professional.isFresher">
+            <option [ngValue]="true">Yes</option>
+            <option [ngValue]="false">No</option>
+          </select>
+        </div>
+
+        <!-- Show only if NOT fresher -->
+        <ng-container *ngIf="!professional?.isFresher">
+
+          <div class="info-item">
+            <label>Company Name</label>
+            <span *ngIf="!editing">{{ professional?.companyName || '-' }}</span>
+            <input *ngIf="editing"
+                   [(ngModel)]="professional.companyName" />
+          </div>
+
+          <div class="info-item">
+            <label>Role</label>
+            <span *ngIf="!editing">{{ professional?.role || '-' }}</span>
+            <input *ngIf="editing"
+                   [(ngModel)]="professional.role" />
+          </div>
+
+          <div class="info-item">
+            <label>From Date</label>
+            <span *ngIf="!editing">{{ professional?.fromDate || '-' }}</span>
+            <input *ngIf="editing"
+                   type="date"
+                   [(ngModel)]="professional.fromDate" />
+          </div>
+
+          <div class="info-item">
+            <label>To Date</label>
+            <span *ngIf="!editing">{{ professional?.toDate || '-' }}</span>
+            <input *ngIf="editing"
+                   type="date"
+                   [(ngModel)]="professional.toDate" />
+          </div>
+
+        </ng-container>
+
+      </div>
+    </div>
+
+
+    <!-- ================= EDUCATION ================= -->
+    <div class="section">
+      <h3 class="section-title">Education Details</h3>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <label>Qualification</label>
+          <span *ngIf="!editing">{{ professional?.qualification || '-' }}</span>
+          <input *ngIf="editing"
+                 [(ngModel)]="professional.qualification" />
+        </div>
+
+        <div class="info-item">
+          <label>Specialization</label>
+          <span *ngIf="!editing">{{ professional?.specialization || '-' }}</span>
+          <input *ngIf="editing"
+                 [(ngModel)]="professional.specialization" />
+        </div>
+
+        <div class="info-item">
+          <label>Qualification Type</label>
+          <span *ngIf="!editing">{{ professional?.qualificationType || '-' }}</span>
+          <input *ngIf="editing"
+                 [(ngModel)]="professional.qualificationType" />
+        </div>
+
+        <div class="info-item">
+          <label>Year Of Starting</label>
+          <span *ngIf="!editing">{{ professional?.yearOfStarting || '-' }}</span>
+          <input *ngIf="editing"
+                 type="number"
+                 [(ngModel)]="professional.yearOfStarting" />
+        </div>
+
+        <div class="info-item">
+          <label>Year Of Passing</label>
+          <span *ngIf="!editing">{{ professional?.yearOfPassing || '-' }}</span>
+          <input *ngIf="editing"
+                 type="number"
+                 [(ngModel)]="professional.yearOfPassing" />
+        </div>
+
+        <div class="info-item">
+          <label>University / Board</label>
+          <span *ngIf="!editing">{{ professional?.universityBoard || '-' }}</span>
+          <input *ngIf="editing"
+                 [(ngModel)]="professional.universityBoard" />
+        </div>
+
+        <div class="info-item">
+          <label>College / School</label>
+          <span *ngIf="!editing">{{ professional?.collegeSchool || '-' }}</span>
+          <input *ngIf="editing"
+                 [(ngModel)]="professional.collegeSchool" />
+        </div>
+
+        <div class="info-item">
+          <label>Grade</label>
+          <span *ngIf="!editing">{{ professional?.grade || '-' }}</span>
+          <input *ngIf="editing"
+                 [(ngModel)]="professional.grade" />
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+    <div class="card-footer">
+
+      <button *ngIf="!editing"
+              (click)="enableEdit()"
+              class="edit-btn">
+        Edit
+      </button>
+
+      <div *ngIf="editing">
+        <button (click)="save()" class="edit-btn">
+          Save
+        </button>
+
+        <button (click)="cancelEdit()" class="cancel-btn">
+          Cancel
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

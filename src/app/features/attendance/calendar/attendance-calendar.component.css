@@ -1,0 +1,211 @@
+.calendar-wrapper{
+  width:100%;
+}
+
+.calendar-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:28px;
+}
+
+.calendar-header h2{
+  font-size:24px;
+  font-weight:700;
+  color:#0f172a;
+}
+
+.nav-btn{
+  width:46px;
+  height:46px;
+  border:none;
+  border-radius:14px;
+  background:#f1f5f9;
+  font-size:24px;
+  cursor:pointer;
+}
+
+.week-header{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  margin-bottom:24px;
+}
+
+.week-day{
+  text-align:center;
+  color:#64748b;
+  font-weight:600;
+}
+
+.calendar-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:22px;
+}
+
+.calendar-cell{
+  display:flex;
+  justify-content:center;
+}
+
+.day-circle{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  font-size:15px;
+}
+
+/* STATUS */
+
+.present-bg{
+  background:#22c55e;
+  color:white;
+}
+
+.absent-bg{
+  background:#f87171;
+  color:white;
+}
+
+.leave-bg{
+  background:#3b82f6;
+  color:white;
+}
+
+.holiday-bg{
+  background:#9333ea;
+  color:white;
+}
+
+.weekoff-bg{
+  background:#cbd5e1;
+  color:#475569;
+}
+
+.halfday-bg{
+  background:#facc15;
+  color:#111827;
+}
+
+.today-ring{
+  border:3px solid #2563eb;
+}
+
+/* LEGEND */
+
+.legend{
+  margin-top:36px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:28px;
+}
+
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#475569;
+  font-size:14px;
+}
+
+.dot{
+  width:14px;
+  height:14px;
+  border-radius:50%;
+}
+
+.present{
+  background:#22c55e;
+}
+
+.absent{
+  background:#f87171;
+}
+
+.leave{
+  background:#3b82f6;
+}
+
+.holiday{
+  background:#9333ea;
+}
+
+.week{
+  background:#cbd5e1;
+}
+
+.half{
+  background:#facc15;
+}
+/* ================= HOLIDAY ================= */
+
+.holiday-bg {
+
+  background: #ff9800 !important;
+
+  color: white;
+}
+
+.holiday-text {
+
+  display: block;
+
+  font-size: 8px;
+
+  margin-top: 2px;
+
+  line-height: 10px;
+
+  text-align: center;
+
+  font-weight: 600;
+}
+
+/* ================= WEEK OFF ================= */
+
+.weekoff-bg {
+
+  background: #607d8b !important;
+
+  color: white;
+}
+
+/* ================= PRESENT ================= */
+
+.present-bg {
+
+  background: #4caf50 !important;
+
+  color: white;
+}
+
+/* ================= ABSENT ================= */
+
+.absent-bg {
+
+  background: #f44336 !important;
+
+  color: white;
+}
+
+/* ================= LEAVE ================= */
+
+.leave-bg {
+
+  background: #9c27b0 !important;
+
+  color: white;
+}
+
+/* ================= HALF DAY ================= */
+
+.halfday-bg {
+
+  background: #03a9f4 !important;
+
+  color: white;
+}

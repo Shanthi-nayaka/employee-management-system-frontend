@@ -1,0 +1,63 @@
+<!--
+==================================================
+OLD CUSTOM LOGIN PAGE DISABLED
+Now login handled by Keycloak directly.
+This page kept only as backup.
+==================================================
+
+<div class="login-page">
+
+  <div class="circle1"></div>
+  <div class="circle2"></div>
+
+  <div class="page-title">
+    Employee Management System
+  </div>
+
+  <div class="login-container">
+
+    <div class="login-card">
+
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Sign in to your account</p>
+
+      <input
+        type="email"
+        placeholder="Work Email"
+        [(ngModel)]="email"
+      >
+
+      <input
+        type="password"
+        placeholder="Password"
+        [(ngModel)]="password"
+      >
+
+      <button (click)="login()">Login</button>
+
+      <div class="links">
+        <a routerLink="/forgot-password">Forgot password?</a>
+      </div>
+
+      <div class="links">
+        Don't have an account?
+        <a routerLink="/register">Register</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+-->
+
+<div class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <h2>Login Managed by Keycloak</h2>
+      <p class="subtitle">
+        Authentication is handled securely by Keycloak.
+      </p>
+    </div>
+  </div>
+</div>

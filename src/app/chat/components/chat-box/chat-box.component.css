@@ -1,0 +1,131 @@
+.chat-container {
+  width: 330px;
+  height: 440px;
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* HEADER */
+.chat-header {
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+  color: white;
+  padding: 12px;
+  font-weight: 600;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+.robot-icon {
+  margin-right: 6px;
+}
+
+/* MESSAGES */
+.chat-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* USER MESSAGE */
+.user-msg {
+  background: linear-gradient(135deg, #4f46e5, #4338ca);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 12px;
+  align-self: flex-end;
+  max-width: 75%;
+  font-size: 13px;
+}
+
+/* BOT MESSAGE */
+.bot-msg {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 8px 12px;
+  border-radius: 12px;
+  align-self: flex-start;
+  max-width: 75%;
+  font-size: 13px;
+  border-left: 3px solid #6366f1; /* 🤖 AI touch */
+}
+
+/* BOT ICON */
+.bot-icon {
+  margin-right: 5px;
+}
+
+/* INPUT AREA */
+.chat-input {
+  display: flex;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+/* INPUT FIELD */
+.chat-input input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  background: transparent;
+  color: #1e293b;
+  outline: none;
+  font-size: 13px;
+}
+
+.chat-input input::placeholder {
+  color: #94a3b8;
+}
+
+/* SEND BUTTON */
+.chat-input button {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  border: none;
+  color: white;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.chat-input button:hover {
+  opacity: 0.9;
+}
+/* QUICK QUESTIONS INSIDE CHAT */
+.quick-questions {
+  margin-top: 8px;
+}
+
+.quick-btn {
+  display: block;
+  width: 100%;
+  margin: 4px 0;
+  padding: 6px;
+  border-radius: 10px;
+  border: none;
+  background: #eef2ff;
+  color: #4338ca;
+  cursor: pointer;
+  font-size: 12px;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.quick-btn:hover {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: white;
+}

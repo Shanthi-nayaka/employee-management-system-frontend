@@ -1,0 +1,165 @@
+<div class="profile-page">
+
+  <div *ngIf="!loading">
+
+    <div class="profile-container">
+
+      <!-- LEFT PHOTO CARD -->
+      <div class="photo-card">
+
+        <div class="avatar-wrapper">
+
+          <img *ngIf="profileImageUrl; else letterAvatar"
+               [src]="profileImageUrl"
+               class="avatar-img"/>
+
+          <ng-template #letterAvatar>
+            <div class="avatar-letter">
+              {{ profile?.name?.charAt(0) || 'U' }}
+            </div>
+          </ng-template>
+
+          <label class="fab upload-fab">
+            <input type="file"
+                   hidden
+                   accept="image/*"
+                   (change)="onPhotoSelected($event)">
+            📷
+          </label>
+
+          <button *ngIf="profileImageUrl"
+                  class="fab delete-fab"
+                  (click)="deletePhoto()">
+            🗑
+          </button>
+
+        </div>
+
+        <h3 class="profile-name">{{ profile?.name }}</h3>
+        <p class="profile-designation">{{ profile?.designation }}</p>
+
+      </div>
+
+
+      <!-- RIGHT CARD -->
+      <div class="details-card">
+
+        <!-- BASIC INFORMATION -->
+        <h2>Basic Information</h2>
+        <p class="email">{{ profile?.email }}</p>
+
+        <div class="info-grid">
+
+          <div class="info-item">
+            <span>Phone</span>
+
+            <input *ngIf="editingBasic"
+                   [(ngModel)]="profile.phone">
+
+            <p *ngIf="!editingBasic">
+              {{ profile?.phone || '-' }}
+            </p>
+          </div>
+
+
+          <div class="info-item">
+            <span>Designation</span>
+
+            <input *ngIf="editingBasic"
+                   [(ngModel)]="profile.designation">
+
+            <p *ngIf="!editingBasic">
+              {{ profile?.designation || '-' }}
+            </p>
+          </div>
+
+
+          <div class="info-item">
+            <span>Department</span>
+
+            <input *ngIf="editingBasic"
+                   [(ngModel)]="profile.department">
+
+            <p *ngIf="!editingBasic">
+              {{ profile?.department || '-' }}
+            </p>
+          </div>
+
+
+          <div class="info-item full">
+            <span>Address</span>
+
+            <input *ngIf="editingBasic"
+                   [(ngModel)]="profile.address">
+
+            <p *ngIf="!editingBasic">
+              {{ profile?.address || '-' }}
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- EDIT BUTTON -->
+        <div class="btn-row">
+
+          <button *ngIf="!editingBasic"
+                  class="edit-btn"
+                  (click)="openBasicEdit()">
+            Edit
+          </button>
+
+          <div *ngIf="editingBasic">
+
+            <button class="edit-btn"
+                    (click)="saveBasicInfo()">
+              Save
+            </button>
+
+            <button class="cancel-btn"
+                    (click)="cancelBasicEdit()">
+              Cancel
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- TABS + CONTENT IN ONE CARD -->
+
+<div class="tabs-card">
+
+  <mat-tab-group class="profile-tabs">
+
+    <mat-tab label="Snapshot">
+      <app-snapshot *ngIf="email" [email]="email"></app-snapshot>
+    </mat-tab>
+
+    <mat-tab label="Family">
+      <app-family *ngIf="email" [email]="email"></app-family>
+    </mat-tab>
+
+    <mat-tab label="Personal">
+      <app-personal *ngIf="email" [email]="email"></app-personal>
+    </mat-tab>
+
+    <mat-tab label="Professional">
+      <app-professional *ngIf="email" [email]="email"></app-professional>
+    </mat-tab>
+
+    <mat-tab label="Bank">
+      <app-bank *ngIf="email" [email]="email"></app-bank>
+    </mat-tab>
+
+    <mat-tab label="Documents">
+      <app-documents *ngIf="email" [email]="email"></app-documents>
+    </mat-tab>
+
+  </mat-tab-group>
+
+</div>

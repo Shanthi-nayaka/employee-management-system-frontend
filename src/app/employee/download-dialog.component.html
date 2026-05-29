@@ -1,0 +1,82 @@
+<div class="dialog-card">
+
+  <!-- HEADER -->
+  <div class="dialog-header">
+    <div class="title">
+      <mat-icon>download</mat-icon>
+      <div>
+        <h2>Export Employees</h2>
+        <p>Download employees data as Excel file</p>
+      </div>
+    </div>
+
+    <button mat-icon-button (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- BODY -->
+  <div class="dialog-body">
+
+    <!-- SELECT TYPE -->
+    <div class="field">
+      <label>Choose Export Type</label>
+
+      <mat-form-field appearance="outline">
+        <mat-select [(ngModel)]="exportType">
+          <mat-option value="all">All</mat-option>
+          <mat-option value="today">Today</mat-option>
+          <mat-option value="week">This Week</mat-option>
+          <mat-option value="month">This Month</mat-option>
+          <mat-option value="custom">Custom Date Range</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- DATE RANGE -->
+    <div class="date-row" *ngIf="exportType === 'custom'">
+      
+      <mat-form-field appearance="outline">
+        <mat-label>From Date</mat-label>
+        <input matInput [matDatepicker]="fromPicker"
+               [(ngModel)]="fromDate"
+               (dateChange)="onFromDateChange()">
+        <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+        <mat-datepicker #fromPicker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>To Date</mat-label>
+        <input matInput [matDatepicker]="toPicker"
+               [(ngModel)]="toDate"
+               [min]="fromDate">
+        <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+        <mat-datepicker #toPicker></mat-datepicker>
+      </mat-form-field>
+
+    </div>
+
+    <!-- EMPLOYEE FILTER -->
+    <div class="field">
+      <label>Employee Filter</label>
+
+      <mat-radio-group [(ngModel)]="employeeFilter">
+        <mat-radio-button value="all">All Employees</mat-radio-button>
+        <mat-radio-button value="active">Active Employees Only</mat-radio-button>
+        <mat-radio-button value="inactive">Inactive Employees Only</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="dialog-footer">
+    <button mat-button (click)="close()">Cancel</button>
+
+    <button mat-raised-button class="download-btn" (click)="download()">
+      <mat-icon>download</mat-icon>
+      Download Excel
+    </button>
+  </div>
+
+</div>

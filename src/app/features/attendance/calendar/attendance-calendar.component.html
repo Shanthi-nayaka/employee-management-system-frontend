@@ -1,0 +1,135 @@
+<div class="calendar-wrapper">
+
+  <!-- HEADER -->
+
+  <div class="calendar-header">
+
+    <button
+      class="nav-btn"
+      (click)="previousMonth()"
+    >
+      ‹
+    </button>
+
+    <h2>
+      {{ monthYear }}
+    </h2>
+
+    <button
+      class="nav-btn"
+      (click)="nextMonth()"
+    >
+      ›
+    </button>
+
+  </div>
+
+  <!-- WEEK DAYS -->
+
+  <div class="week-header">
+
+    <div
+      *ngFor="let day of weekDays"
+      class="week-day"
+    >
+      {{ day }}
+    </div>
+
+  </div>
+
+  <!-- CALENDAR -->
+
+  <div class="calendar-grid">
+
+    <div
+      *ngFor="let item of calendarDays"
+      class="calendar-cell"
+    >
+
+      <div
+        *ngIf="item"
+        class="day-circle"
+
+        [ngClass]="{
+
+          'present-bg':
+            item.status === 'PRESENT',
+
+          'absent-bg':
+            item.status === 'ABSENT',
+
+          'leave-bg':
+            item.status === 'LEAVE',
+
+          'holiday-bg':
+            item.status === 'HOLIDAY',
+
+          'weekoff-bg':
+            item.status === 'WEEK_OFF',
+
+          'halfday-bg':
+            item.status === 'HALF_DAY',
+
+          'today-ring':
+            item.today
+        }"
+
+        (click)="openDetails(item)"
+      >
+
+        <span class="day-number">
+          {{ item.day }}
+        </span>
+
+        <!-- HOLIDAY NAME -->
+
+        <small
+          *ngIf="item.status === 'HOLIDAY'"
+          class="holiday-text"
+        >
+          {{ item.holidayName }}
+        </small>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- LEGEND -->
+
+  <div class="legend">
+
+    <div class="legend-item">
+      <span class="dot present"></span>
+      Present
+    </div>
+
+    <div class="legend-item">
+      <span class="dot half"></span>
+      Half Day
+    </div>
+
+    <div class="legend-item">
+      <span class="dot absent"></span>
+      Absent
+    </div>
+
+    <div class="legend-item">
+      <span class="dot leave"></span>
+      Leave
+    </div>
+
+    <div class="legend-item">
+      <span class="dot holiday"></span>
+      Holiday
+    </div>
+
+    <div class="legend-item">
+      <span class="dot week"></span>
+      Week Off
+    </div>
+
+  </div>
+
+</div>

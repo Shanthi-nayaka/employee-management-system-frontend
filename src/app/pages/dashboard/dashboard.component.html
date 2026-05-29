@@ -1,0 +1,71 @@
+<div class="dashboard">
+
+  <!-- 🔥 TOP 4 CARDS -->
+  <div class="cards">
+
+    <mat-card class="card blue">
+      <div class="card-inner">
+        <mat-icon>groups</mat-icon>
+        <div>
+          <p>Total Employees</p>
+          <h2>{{ totalEmployees }}</h2>
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-card class="card green">
+      <div class="card-inner">
+        <mat-icon>apartment</mat-icon>
+        <div>
+          <p>Total Departments</p>
+          <h2>{{ totalDepartments }}</h2>
+        </div>
+      </div>
+    </mat-card>
+
+    <!-- 🔥 NEW -->
+    <mat-card class="card active">
+      <div class="card-inner">
+        <mat-icon>check_circle</mat-icon>
+        <div>
+          <p>Active</p>
+          <h2>{{ activeCount }}</h2>
+        </div>
+      </div>
+    </mat-card>
+
+    <!-- 🔥 NEW -->
+    <mat-card class="card inactive">
+      <div class="card-inner">
+        <mat-icon>cancel</mat-icon>
+        <div>
+          <p>Inactive</p>
+          <h2>{{ inactiveCount }}</h2>
+        </div>
+      </div>
+    </mat-card>
+
+  </div>
+
+  <!-- 🔥 CHARTS SAME SIZE -->
+  <div class="charts">
+
+    <mat-card class="chart-card">
+  <h3>Employee Status</h3>
+
+  <div class="donut-container">
+    <canvas id="donutChart"></canvas>
+  </div>
+</mat-card>
+
+    <!-- RIGHT BAR -->
+    <mat-card class="chart-card">
+      <h3>Employees by Department</h3>
+      <div class="chart-container">
+        <canvas id="barChart"></canvas>
+      </div>
+    </mat-card>
+
+  </div>
+
+</div>

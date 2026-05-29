@@ -1,0 +1,83 @@
+<div class="bank-wrapper">
+
+  <div class="bank-card">
+
+    <!-- ================= BANK INFORMATION ================= -->
+    <div class="section">
+      <h3 class="section-title">Bank Information</h3>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <label>Salary Pay Mode</label>
+
+          <span *ngIf="!editing">{{ salaryPayMode || '-' }}</span>
+
+          <select *ngIf="editing"
+                  [(ngModel)]="salaryPayMode"
+                  (change)="onSameAsSalaryChange()">
+            <option value="">Select</option>
+            <option *ngFor="let mode of payModes">{{ mode }}</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ================= REIMBURSEMENT ================= -->
+    <div class="section">
+      <h3 class="section-title">Reimbursement</h3>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <label>
+            <input type="checkbox"
+                   [(ngModel)]="sameAsSalary"
+                   (change)="onSameAsSalaryChange()"
+                   *ngIf="editing" />
+            Same as salary
+          </label>
+        </div>
+
+        <div class="info-item">
+          <label>Reimbursement Pay Mode</label>
+
+          <span *ngIf="!editing">{{ reimbursementPayMode || '-' }}</span>
+
+          <select *ngIf="editing"
+                  [(ngModel)]="reimbursementPayMode">
+            <option value="">Select</option>
+            <option *ngFor="let mode of payModes">{{ mode }}</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+    <div class="card-footer">
+
+      <button *ngIf="!editing"
+              (click)="enableEdit()"
+              class="edit-btn">
+        Edit
+      </button>
+
+      <div *ngIf="editing">
+        <button (click)="update()" class="edit-btn">
+          Save
+        </button>
+
+        <button (click)="cancelEdit()" class="cancel-btn">
+          Cancel
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

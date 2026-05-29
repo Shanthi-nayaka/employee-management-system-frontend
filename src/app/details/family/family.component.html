@@ -1,0 +1,98 @@
+<div class="family-wrapper">
+
+  <div class="family-card">
+
+    <!-- ================= PARENTAL INFORMATION ================= -->
+    <div class="section">
+      <h3 class="section-title">Parental Information</h3>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <label>Father Name</label>
+          <span *ngIf="!editing">{{ family?.fatherName || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="family.fatherName" />
+        </div>
+
+        <div class="info-item">
+          <label>Father Date of Birth</label>
+          <span *ngIf="!editing">{{ family?.fatherDateOfBirth || '-' }}</span>
+          <input *ngIf="editing" type="date" [(ngModel)]="family.fatherDateOfBirth" />
+        </div>
+
+        <div class="info-item">
+          <label>Mother Name</label>
+          <span *ngIf="!editing">{{ family?.motherName || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="family.motherName" />
+        </div>
+
+        <div class="info-item">
+          <label>Mother Date of Birth</label>
+          <span *ngIf="!editing">{{ family?.motherDateOfBirth || '-' }}</span>
+          <input *ngIf="editing" type="date" [(ngModel)]="family.motherDateOfBirth" />
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ================= MARITAL DETAILS ================= -->
+    <div class="section">
+      <h3 class="section-title">Marital & Children Details</h3>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <label>Marital Status</label>
+
+          <span *ngIf="!editing">{{ family?.maritalStatus || '-' }}</span>
+
+          <select *ngIf="editing"
+                  [(ngModel)]="family.maritalStatus">
+            <option value="">Select</option>
+            <option>Single</option>
+            <option>Married</option>
+            <option>Widower/Widow</option>
+            <option>Separated</option>
+          </select>
+        </div>
+
+        <div class="info-item">
+          <label>Children Details</label>
+
+          <span *ngIf="!editing">{{ family?.childrenDetails || '-' }}</span>
+
+          <textarea *ngIf="editing"
+                    rows="3"
+                    [(ngModel)]="family.childrenDetails">
+          </textarea>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+    <div class="card-footer">
+
+      <button *ngIf="!editing"
+              (click)="enableEdit()"
+              class="edit-btn">
+        Edit
+      </button>
+
+      <div *ngIf="editing">
+        <button (click)="save()" class="edit-btn">
+          Save
+        </button>
+
+        <button (click)="cancelEdit()" class="cancel-btn">
+          Cancel
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

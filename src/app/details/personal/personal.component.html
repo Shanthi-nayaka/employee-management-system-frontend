@@ -1,0 +1,163 @@
+<div class="personal-wrapper">
+  <div class="personal-card">
+
+    <!-- ================= IDENTIFICATION ================= -->
+    <div class="section">
+      <h3 class="section-title">Identification</h3>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <label>PAN No</label>
+          <span *ngIf="!editing">{{ personal?.panNo || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.panNo">
+        </div>
+
+        <div class="info-item">
+          <label>Aadhar No</label>
+          <span *ngIf="!editing">{{ personal?.aadharNo || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.aadharNo">
+        </div>
+
+        <div class="info-item">
+          <label>Passport No</label>
+          <span *ngIf="!editing">{{ personal?.passportNo || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.passportNo">
+        </div>
+
+        <div class="info-item">
+          <label>Driving License No</label>
+          <span *ngIf="!editing">{{ personal?.drivingLicenseNo || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.drivingLicenseNo">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= CONTACT ================= -->
+    <div class="section">
+      <h3 class="section-title">Contact</h3>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <label>Personal Email</label>
+          <span *ngIf="!editing">{{ personal?.personalEmail || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.personalEmail">
+        </div>
+
+        <div class="info-item">
+          <label>Emergency Contact No</label>
+          <span *ngIf="!editing">{{ personal?.emergencyContactNo || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.emergencyContactNo">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= PRESENT ADDRESS ================= -->
+    <div class="section">
+      <h3 class="section-title">Present Address</h3>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <label>Current Address</label>
+          <span *ngIf="!editing">{{ personal?.currentAddress || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.currentAddress">
+        </div>
+
+        <div class="info-item">
+          <label>Country</label>
+          <span *ngIf="!editing">{{ personal?.currentCountry || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.currentCountry">
+        </div>
+
+        <div class="info-item">
+          <label>State</label>
+          <span *ngIf="!editing">{{ personal?.currentState || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.currentState">
+        </div>
+
+        <div class="info-item">
+          <label>City</label>
+          <span *ngIf="!editing">{{ personal?.currentCity || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.currentCity">
+        </div>
+
+        <div class="info-item">
+          <label>PIN Code</label>
+          <span *ngIf="!editing">{{ personal?.currentPin || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.currentPin">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= PERMANENT ADDRESS ================= -->
+    <div class="section">
+      <h3 class="section-title">Permanent Address</h3>
+
+      <div class="info-item" style="margin-bottom:15px;">
+        <label>
+          <input type="checkbox"
+                 *ngIf="editing"
+                 [(ngModel)]="personal.sameAsPresent"
+                 (change)="onSameAsPresentChange()">
+          Same as Present Address
+        </label>
+
+        <span *ngIf="!editing">
+          {{ personal?.sameAsPresent ? 'Yes' : 'No' }}
+        </span>
+      </div>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <label>Permanent Address</label>
+          <span *ngIf="!editing">{{ personal?.permanentAddress || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.permanentAddress">
+        </div>
+
+        <div class="info-item">
+          <label>Country</label>
+          <span *ngIf="!editing">{{ personal?.permanentCountry || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.permanentCountry">
+        </div>
+
+        <div class="info-item">
+          <label>State</label>
+          <span *ngIf="!editing">{{ personal?.permanentState || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.permanentState">
+        </div>
+
+        <div class="info-item">
+          <label>City</label>
+          <span *ngIf="!editing">{{ personal?.permanentCity || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.permanentCity">
+        </div>
+
+        <div class="info-item">
+          <label>PIN Code</label>
+          <span *ngIf="!editing">{{ personal?.permanentPin || '-' }}</span>
+          <input *ngIf="editing" [(ngModel)]="personal.permanentPin">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <div class="card-footer">
+      <button *ngIf="!editing" (click)="enableEdit()" class="edit-btn">
+        Edit
+      </button>
+
+      <div *ngIf="editing">
+        <button (click)="save()" class="edit-btn">Save</button>
+        <button (click)="cancelEdit()" class="cancel-btn">Cancel</button>
+      </div>
+    </div>
+
+  </div>
+</div>

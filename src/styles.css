@@ -1,0 +1,273 @@
+/* ===== GLOBAL ===== */
+/* =========================
+   GLOBAL RESET
+========================= */
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: #f5f7fb;
+  font-family: "Inter", "Poppins", "Roboto", sans-serif;
+  color: #1f2937;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ROOT FIX */
+app-root {
+  display: block;
+  height: 100%;
+}
+
+/* =========================
+   PAGE LAYOUT
+========================= */
+.config-page {
+  padding: 16px 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* =========================
+   TABS (TOP LEFT ALIGN)
+========================= */
+::ng-deep .mat-mdc-tab-group {
+  width: 100%;
+}
+
+::ng-deep .mat-mdc-tab-header {
+  justify-content: flex-start !important;
+  padding-left: 4px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* REMOVE DEFAULT BLUE LINE */
+::ng-deep .mdc-tab-indicator {
+  display: none !important;
+}
+
+/* TAB LABEL STYLE */
+::ng-deep .mat-mdc-tab {
+  font-weight: 500;
+  color: #374151;
+}
+
+/* ACTIVE TAB */
+::ng-deep .mat-mdc-tab.mdc-tab--active {
+  color: #4f46e5 !important;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button[mat-raised-button] {
+  background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  height: 40px;
+  padding: 0 18px !important;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+  transition: 0.2s;
+}
+
+button[mat-raised-button]:hover {
+  opacity: 0.9;
+}
+
+button[mat-stroked-button] {
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 6px 14px;
+}
+
+/* =========================
+   TABLE GLOBAL FIX
+========================= */
+::ng-deep .mat-mdc-table {
+  width: 100%;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* HEADER */
+::ng-deep .mat-mdc-header-cell {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* ROW */
+::ng-deep .mat-mdc-cell {
+  font-size: 13px;
+  color: #1f2937;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* HOVER */
+::ng-deep .mat-mdc-row:hover .mat-mdc-cell {
+  background: #f9fafb;
+}
+
+/* =========================
+   PAGINATOR
+========================= */
+::ng-deep .mat-mdc-paginator {
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 10px;
+}
+
+/* =========================
+   MENU (ACTIONS DROPDOWN)
+========================= */
+::ng-deep .mat-mdc-menu-panel {
+  border-radius: 10px !important;
+  padding: 6px 0;
+}
+
+::ng-deep .mat-mdc-menu-item {
+  font-size: 14px;
+  padding: 10px 16px;
+}
+
+::ng-deep .mat-mdc-menu-item mat-icon {
+  margin-right: 10px;
+}
+
+/* =========================
+   CARD (COMMON)
+========================= */
+.table-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+/* =========================
+   DIALOG FIX (VERY IMPORTANT)
+========================= */
+::ng-deep .mat-mdc-dialog-container {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+
+/* =========================
+   FORM FIELD CLEANUP
+========================= */
+::ng-deep .mat-mdc-form-field {
+  width: 100%;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper {
+  border-radius: 8px !important;
+}
+
+/* =========================
+   SCROLL FIX
+========================= */
+body {
+  overflow: auto;
+}
+/* ===== FORCE WHITE DROPDOWN ===== */
+.cdk-overlay-container .custom-menu {
+  background: #ffffff !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+/* MENU ITEMS */
+.cdk-overlay-container .custom-menu .mat-mdc-menu-item {
+  background: #ffffff !important;
+  color: #1f2937;
+}
+
+/* HOVER */
+.cdk-overlay-container .custom-menu .mat-mdc-menu-item:hover {
+  background: #f3f4f6 !important;
+}
+
+/* REMOVE ANY TRANSPARENCY */
+.cdk-overlay-pane {
+  background: transparent !important;
+}
+/* ===== FIX SELECT DROPDOWN ===== */
+.cdk-overlay-container .mat-mdc-select-panel {
+  background: #ffffff !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+}
+
+/* OPTION STYLE */
+.cdk-overlay-container .mat-mdc-option {
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+/* HOVER */
+.cdk-overlay-container .mat-mdc-option:hover {
+  background: #f3f4f6 !important;
+}
+/* FIX FIELD HEIGHT */
+::ng-deep .mat-mdc-text-field-wrapper {
+  height: 44px !important;
+}
+
+::ng-deep .mat-mdc-form-field-infix {
+  padding: 10px 0 !important;
+}
+/* ✅ Fix calendar background */
+.mat-datepicker-content {
+  background: #ffffff !important;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  padding: 8px;
+}
+.custom-dialog .mat-mdc-dialog-container {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html,
+body{
+  margin:0;
+  padding:0;
+
+  width:100%;
+  height:100%;
+
+  overflow-x:hidden;
+  overflow-y:auto;
+
+  font-family:
+    Inter,
+    Arial,
+    sans-serif;
+
+  background:#f5f7fb;
+}
+
+/* GLOBAL SCROLLBAR */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:#edf1f7;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#cbd5e1;
+  border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:#94a3b8;
+}

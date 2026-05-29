@@ -1,0 +1,710 @@
+<div class="attendance-page">
+
+  <!-- TOP SECTION -->
+
+  <div class="top-section">
+
+    <div class="attendance-title">
+
+      <div class="title-icon">
+        📅
+      </div>
+
+      <div>
+
+        <h2>
+          My Attendance
+        </h2>
+
+        <p>
+          {{ today | date:'dd MMM yyyy, EEEE' }}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- STATUS CARD -->
+
+  <div class="status-card">
+
+    <div class="status-left">
+
+      <div class="status-icon">
+        ✓
+      </div>
+
+      <div>
+
+        <h3>
+          {{ todayStatus }}
+        </h3>
+
+        <p>
+          Today Attendance Status
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- CHECK IN / OUT / HOURS -->
+
+    <div class="status-center">
+
+      <div class="time-item">
+
+        <span class="dot green"></span>
+
+        Check In :
+        {{
+          attendanceList.length > 0
+          ? todayAttendance?.checkInTime
+          : '--'
+        }}
+
+      </div>
+
+      <div class="time-item">
+
+        <span class="dot red"></span>
+
+        Check Out :
+        {{
+          attendanceList.length > 0
+          ? todayAttendance?.checkOutTime
+          : '--'
+        }}
+
+      </div>
+
+      <div class="time-item">
+
+        <span class="dot blue"></span>
+
+        Working Hours :
+        {{ todayAttendance?.workingHours || 0 }} hrs
+
+      </div>
+
+    </div>
+
+    <!-- BUTTONS -->
+
+    <div class="status-actions">
+
+      <button
+        class="checkin-btn"
+        (click)="checkIn()"
+        [disabled]="todayStatus === 'Checked In' || todayStatus === 'Checked Out'"
+      >
+        Check In
+      </button>
+
+      <button
+        class="checkout-btn"
+        (click)="checkOut()"
+        [disabled]="todayStatus !== 'Checked In'"
+      >
+        Check Out
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- SUMMARY CARDS -->
+
+  <div class="summary-grid">
+
+    <!-- PRESENT -->
+
+    <div class="summary-card green-card">
+
+      <div class="summary-header">
+
+        <div class="summary-circle green-bg">
+          ✓
+        </div>
+
+        <span>
+          Present
+        </span>
+
+      </div>
+
+      <h1>
+        {{ summary?.presentDays || 0 }}
+      </h1>
+
+    </div>
+
+    <!-- HALF DAY -->
+
+    <div class="summary-card pink-card">
+
+      <div class="summary-header">
+
+        <div class="summary-circle pink-bg">
+          ½
+        </div>
+
+        <span>
+          Half Day
+        </span>
+
+      </div>
+
+      <h1>
+        {{ summary?.halfDays || 0 }}
+      </h1>
+
+    </div>
+
+    <!-- ABSENT -->
+
+    <div class="summary-card red-card">
+
+      <div class="summary-header">
+
+        <div class="summary-circle red-bg">
+          ✕
+        </div>
+
+        <span>
+          Absent
+        </span>
+
+      </div>
+
+      <h1>
+        {{ summary?.absentDays || 0 }}
+      </h1>
+
+    </div>
+
+    <!-- LATE -->
+
+    <div class="summary-card orange-card">
+
+      <div class="summary-header">
+
+        <div class="summary-circle orange-bg">
+          ⏰
+        </div>
+
+        <span>
+          Late
+        </span>
+
+      </div>
+
+      <h1>
+        {{ summary?.lateDays || 0 }}
+      </h1>
+
+    </div>
+
+    <!-- LEAVE -->
+
+    <div class="summary-card blue-card">
+
+      <div class="summary-header">
+
+        <div class="summary-circle blue-bg">
+          📝
+        </div>
+
+        <span>
+          Leave
+        </span>
+
+      </div>
+
+      <h1>
+        {{ summary?.leaveDays || 0 }}
+      </h1>
+
+    </div>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+
+  <div class="main-layout">
+
+    <!-- CALENDAR -->
+
+    <div class="calendar-card">
+
+      <app-attendance-calendar
+        [attendanceList]="attendanceList">
+      </app-attendance-calendar>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="right-cards">
+
+      <!-- LEAVE BALANCE -->
+
+      <div class="leave-card">
+
+        <h3>
+          Leave Balance
+        </h3>
+
+        <!-- CL -->
+
+        <div class="leave-item green-light">
+
+          <div class="leave-left">
+
+            <span class="leave-dot green"></span>
+
+            <span>
+              Casual Leave (CL)
+            </span>
+
+          </div>
+
+          <b>
+
+            {{
+              (leaveBalance?.casualTotal || 0)
+              -
+              (leaveBalance?.casualUsed || 0)
+            }}
+
+            /
+
+            {{ leaveBalance?.casualTotal || 0 }}
+
+          </b>
+
+        </div>
+
+        <!-- SL -->
+
+        <div class="leave-item blue-light">
+
+          <div class="leave-left">
+
+            <span class="leave-dot blue"></span>
+
+            <span>
+              Sick Leave (SL)
+            </span>
+
+          </div>
+
+          <b>
+
+            {{
+              (leaveBalance?.sickTotal || 0)
+              -
+              (leaveBalance?.sickUsed || 0)
+            }}
+
+            /
+
+            {{ leaveBalance?.sickTotal || 0 }}
+
+          </b>
+
+        </div>
+
+        <!-- EL -->
+
+        <div class="leave-item orange-light">
+
+          <div class="leave-left">
+
+            <span class="leave-dot orange"></span>
+
+            <span>
+              Earned Leave (EL)
+            </span>
+
+          </div>
+
+          <b>
+
+            {{
+              (leaveBalance?.earnedTotal || 0)
+              -
+              (leaveBalance?.earnedUsed || 0)
+            }}
+
+            /
+
+            {{ leaveBalance?.earnedTotal || 0 }}
+
+          </b>
+
+        </div>
+
+        <!-- APPLY BUTTON -->
+
+        <button
+          class="apply-leave-btn"
+          (click)="openLeaveModal()"
+        >
+          + Apply Leave
+        </button>
+
+      </div>
+
+      <!-- LEAVE HISTORY -->
+
+      <div class="history-card">
+
+        <div class="history-top">
+
+          <h3>
+            Leave History
+          </h3>
+
+        </div>
+
+        <div
+          class="history-item"
+          *ngFor="let leave of leaveHistory.slice(0, 4)"
+        >
+
+          <div>
+
+            <h4>
+              {{ leave.leaveType.replace('_', ' ') }}
+            </h4>
+
+            <p>
+
+              {{ leave.fromDate | date:'dd MMM yyyy' }}
+
+              -
+
+              {{ leave.toDate | date:'dd MMM yyyy' }}
+
+            </p>
+
+          </div>
+
+          <div class="history-right">
+
+            <span
+              class="status"
+              [ngClass]="{
+                'approved-text':
+                  leave.status === 'APPROVED',
+
+                'pending-text':
+                  leave.status === 'PENDING',
+
+                'rejected-text':
+                  leave.status === 'REJECTED'
+              }"
+            >
+
+              {{ leave.status }}
+
+            </span>
+
+            <button
+              class="view-btn"
+              (click)="viewLeave(leave)"
+            >
+              View
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- APPLY LEAVE MODAL -->
+
+  <div
+    class="leave-modal-overlay"
+    *ngIf="showLeaveModal"
+  >
+
+    <div class="leave-modal">
+
+      <div class="modal-header">
+
+        <h2>
+          Apply Leave
+        </h2>
+
+        <button
+          class="close-btn"
+          (click)="closeLeaveModal()"
+        >
+          ✕
+        </button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <!-- TYPE -->
+
+        <div class="form-group">
+
+          <label>
+            Leave Type
+          </label>
+
+          <select
+            [(ngModel)]="leaveData.leaveType"
+          >
+
+            <option value="CASUAL_LEAVE">
+              Casual Leave
+            </option>
+
+            <option value="SICK_LEAVE">
+              Sick Leave
+            </option>
+
+            <option value="EARNED_LEAVE">
+              Earned Leave
+            </option>
+
+          </select>
+
+        </div>
+
+        <!-- DATE -->
+
+       <!-- DATE -->
+
+<div class="date-row">
+
+  <!-- FROM DATE -->
+
+  <div class="form-group">
+
+    <label>
+      From
+    </label>
+
+    <input
+      type="date"
+      [(ngModel)]="leaveData.fromDate"
+      (change)="leaveData.toDate = ''"
+    />
+
+  </div>
+
+  <!-- TO DATE -->
+
+  <div class="form-group">
+
+    <label>
+      To
+    </label>
+
+    <input
+      type="date"
+      [(ngModel)]="leaveData.toDate"
+      [min]="leaveData.fromDate"
+    />
+
+  </div>
+
+</div>
+
+        <!-- REASON -->
+
+        <div class="form-group">
+
+          <label>
+            Reason
+          </label>
+
+          <textarea
+            rows="4"
+            [(ngModel)]="leaveData.reason"
+          ></textarea>
+
+        </div>
+
+        <!-- ACTIONS -->
+
+        <div class="modal-actions">
+
+          <button
+            class="cancel-btn"
+            (click)="closeLeaveModal()"
+          >
+            Cancel
+          </button>
+
+          <button
+            class="submit-btn"
+            (click)="applyLeave()"
+          >
+            Apply Leave
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- LEAVE DETAILS SIDEBAR -->
+
+ <!-- LEAVE DETAILS SIDEBAR -->
+
+<div
+  class="leave-sidebar-overlay"
+  *ngIf="showLeaveDetails"
+>
+
+  <div class="leave-sidebar">
+
+    <!-- HEADER -->
+
+    <div class="sidebar-header">
+
+      <h2>
+        Leave Details
+      </h2>
+
+      <button
+        class="close-btn"
+        (click)="closeLeaveDetails()"
+      >
+        ✕
+      </button>
+
+    </div>
+
+    <!-- BODY -->
+
+    <div class="sidebar-body">
+
+      <div class="sidebar-detail">
+
+        <span>
+          Employee
+        </span>
+
+        <h4>
+          {{ selectedLeave?.employeeName }}
+        </h4>
+
+      </div>
+
+      <div class="sidebar-detail">
+
+        <span>
+          Leave Type
+        </span>
+
+        <h4>
+          {{ selectedLeave?.leaveType.replace('_',' ') }}
+        </h4>
+
+      </div>
+
+      <div class="sidebar-detail">
+
+        <span>
+          From Date
+        </span>
+
+        <h4>
+          {{ selectedLeave?.fromDate | date:'dd MMM yyyy' }}
+        </h4>
+
+      </div>
+
+      <div class="sidebar-detail">
+
+        <span>
+          To Date
+        </span>
+
+        <h4>
+          {{ selectedLeave?.toDate | date:'dd MMM yyyy' }}
+        </h4>
+
+      </div>
+
+      <div class="sidebar-detail">
+
+        <span>
+          Status
+        </span>
+
+        <h4
+          [ngClass]="{
+
+            'approved-text':
+              selectedLeave?.status === 'APPROVED',
+
+            'pending-text':
+              selectedLeave?.status === 'PENDING',
+
+            'rejected-text':
+              selectedLeave?.status === 'REJECTED'
+          }"
+        >
+
+          {{ selectedLeave?.status }}
+
+        </h4>
+
+      </div>
+
+      <div class="sidebar-detail">
+
+        <span>
+          Reason
+        </span>
+
+        <p>
+          {{ selectedLeave?.reason }}
+        </p>
+
+      </div>
+      <!-- REJECT REMARK -->
+
+<div
+  class="sidebar-detail"
+  *ngIf="selectedLeave?.rejectRemark"
+>
+
+  <span>
+    Reject Remark
+  </span>
+
+  <div class="reject-remark-box">
+
+    {{ selectedLeave?.rejectRemark }}
+
+  </div>
+
+</div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</div>
